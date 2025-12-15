@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Engine Parts - Steyr Motors</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            color: #333;
+        }
+
+        /* Header - Initially transparent inside hero */
+        .header {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 20px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: transparent;
+            transition: all 0.3s ease;
+        }
+
+        /* Sticky Header - Black background when scrolled */
+        .header.sticky {
+            position: fixed;
+            background: #000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+            padding: 15px 40px;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo {
+            color: white;
+            font-weight: bold;
+            font-size: 20px;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: #888;
+            font-weight: normal;
+        }
+
+        .logo-subtitle {
+            color: #c41e3a;
+            font-size: 9px;
+            letter-spacing: 1px;
+            margin-top: 2px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            border: 1.5px solid #777;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-left: 8px;
+        }
+
+        .logo-icon svg {
+            width: 22px;
+            height: 22px;
+        }
+
+        .nav {
+            display: flex;
+            gap: 0;
+            align-items: center;
+        }
+
+        .nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 14px;
+            padding: 5px 12px;
+        }
+
+        .nav a:hover {
+            text-decoration: underline;
+        }
+
+        .nav .separator {
+            color: #777;
+            font-size: 14px;
+        }
+
+        .nav a.active {
+            text-decoration: underline;
+        }
+
+        /* Hero Banner */
+        .hero-banner {
+            position: relative;
+            min-height: 280px;
+            background: url('images/steyr-home-01.webp') center center/cover no-repeat;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(75, 65, 55, 0.331);
+        }
+
+        /* Hero Title */
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            padding: 120px 40px 60px;
+        }
+
+        .hero-title {
+            color: white;
+            font-size: 30px;
+            font-weight: 300;
+            font-style: italic;
+            letter-spacing: 1px;
+        }
+
+        /* Arrow pointer */
+        .hero-arrow {
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 0;
+            border-left: 20px solid transparent;
+            border-right: 20px solid transparent;
+            border-top: 20px solid rgba(75, 65, 55, 0.8);
+            z-index: 10;
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 60px 20px 40px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 28px;
+            margin-bottom: 40px;
+            color: #333;
+        }
+
+        /* Product Grid */
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .product-card {
+            border: 1px solid #ddd;
+            padding: 15px;
+            text-align: center;
+        }
+
+        .product-card h3 {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .product-card .model {
+            color: #666;
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+
+        .download-btn {
+            display: inline-block;
+            background-color: #c41e3a;
+            color: white;
+            padding: 5px 15px;
+            font-size: 12px;
+            text-decoration: none;
+            margin-bottom: 15px;
+        }
+
+        .download-btn:hover {
+            background-color: #a01830;
+        }
+
+        .product-images {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .product-images img {
+            width: 100%;
+            height: auto;
+        }
+
+        /* Info Banner */
+        .info-banner {
+            background-color: #c41e3a;
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            margin: 40px 0;
+        }
+
+        .info-banner .icon {
+            font-size: 40px;
+            margin-bottom: 20px;
+        }
+
+        .info-banner p {
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+
+        /* Maritime Section */
+        .maritime-section {
+            padding: 60px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .maritime-section h2 {
+            font-size: 28px;
+            margin-bottom: 30px;
+            color: #333;
+        }
+
+        .maritime-content {
+            display: flex;
+            gap: 40px;
+            align-items: flex-start;
+        }
+
+        .maritime-text {
+            flex: 1;
+            line-height: 1.8;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .maritime-image {
+            flex: 1;
+        }
+
+        .maritime-image img {
+            width: 100%;
+            height: auto;
+        }
+
+        /* Footer */
+        .footer-logo {
+            background-color: #1a1a2e;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .footer-logo img {
+            height: 40px;
+        }
+
+        .footer-logo p {
+            color: #999;
+            font-size: 12px;
+            margin-top: 10px;
+        }
+
+        .footer-bottom {
+            background-color: #333;
+            padding: 15px;
+            text-align: center;
+            color: #999;
+            font-size: 11px;
+        }
+
+        .footer-bottom a {
+            color: #999;
+            text-decoration: none;
+            margin: 0 10px;
+        }
+
+        @media (max-width: 992px) {
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 576px) {
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+            .maritime-content {
+                flex-direction: column;
+            }
+            .nav {
+                display: none;
+            }
+        }
+</style>
+</head>
+<body>
+    <!-- Hero Banner with Header -->
+    <section class="hero-banner">
+        <div class="hero-overlay"></div>
+        
+        <!-- Header -->
+        <header class="header" id="header">
+            <div class="logo-container">
+                <div>
+                    <div class="logo">STEYR<span>MOTORS</span></div>
+                    <div class="logo-subtitle">R-MARINE</div>
+                </div>
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="10" stroke="#666" stroke-width="1.5" fill="none"/>
+                        <line x1="12" y1="2" x2="12" y2="6" stroke="#666" stroke-width="1.5"/>
+                        <line x1="12" y1="18" x2="12" y2="22" stroke="#666" stroke-width="1.5"/>
+                        <line x1="2" y1="12" x2="6" y2="12" stroke="#666" stroke-width="1.5"/>
+                        <line x1="18" y1="12" x2="22" y2="12" stroke="#666" stroke-width="1.5"/>
+                    </svg>
+                </div>
+            </div>
+            <nav class="nav">
+                <a href="#">Home</a>
+                <span class="separator">|</span>
+                <a href="#">Marine Engines</a>
+                <span class="separator">|</span>
+                <a href="#" class="active">Parts</a>
+                <a href="#">Contact</a>
+            </nav>
+        </header>
+        
+        <!-- Hero Content -->
+        <div class="hero-content">
+            <h1 class="hero-title">Engine Parts</h1>
+        </div>
+        
+        <div class="hero-arrow"></div>
+    </section>
+
+    <script>
+        // Sticky header on scroll
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 100) {
+                header.classList.add('sticky');
+            } else {
+                header.classList.remove('sticky');
+            }
+        });
+    </script>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <h2 class="section-title">Find Steyr motors parts below</h2>
+
+        <!-- Product Grid Row 1 -->
+        <div class="product-grid">
+            <div class="product-card">
+                <h3>SE144E38 Marine</h3>
+                <p class="model">SE144E38</p>
+                <a href="#" class="download-btn">Download PDF ↓</a>
+                <div class="product-images">
+                    <img src="images/catalog-SE164E40.webp" alt="SE144E38 Engine">
+                   
+                </div>
+            </div>
+
+            <div class="product-card">
+                <h3>SE164E40 Marine</h3>
+                <p class="model">SE164E40</p>
+                <a href="#" class="download-btn">Download PDF ↓</a>
+                <div class="product-images">
+                    <img src="images/catalog-SE164E40.webp" alt="SE164E40 Engine">
+                  
+                </div>
+            </div>
+
+            <div class="product-card">
+                <h3>SE126E25 Marine</h3>
+                <p class="model">SE126E25</p>
+                <a href="#" class="download-btn">Download PDF ↓</a>
+                <div class="product-images">
+                    <img src="images/catalog-SE236E40.webp" alt="SE126E25 Engine">
+                  
+                </div>
+            </div>
+
+            <div class="product-card">
+                <h3>SE156E26 Marine</h3>
+                <p class="model">SE156E26</p>
+                <a href="#" class="download-btn">Download PDF ↓</a>
+                <div class="product-images">
+                    <img src="images/catalog-SE236E40.webp" alt="SE156E26 Engine">
+                
+                </div>
+            </div>
+        </div>
+
+        <!-- Product Grid Row 2 -->
+        <div class="product-grid">
+            <div class="product-card">
+                <h3>SE156E32 Marine</h3>
+                <p class="model">SE156E32</p>
+                <a href="#" class="download-btn">Download PDF ↓</a>
+                <div class="product-images">
+                    <img src="images/catalog-SE236E40.webp" alt="SE196E35 Engine">
+                   
+                </div>
+            </div>
+
+            <div class="product-card">
+                <h3>SE196E35 Marine</h3>
+                <p class="model">SE196E35</p>
+                <a href="#" class="download-btn">Download PDF ↓</a>
+                <div class="product-images">
+                    <img src="images/catalog-SE236E40.webp" alt="SE196E35 Engine">
+              
+                </div>
+            </div>
+
+            <div class="product-card">
+                <h3>SE236E40 Marine</h3>
+                <p class="model">SE236E40</p>
+                <a href="#" class="download-btn">Download PDF ↓</a>
+                <div class="product-images">
+                    <img src="images/catalog-SE236E40.webp" alt="SE236E40 Engine">
+                   
+                </div>
+            </div>
+
+            <div class="product-card">
+                <h3>SE286E40 Marine</h3>
+                <p class="model">SE286E40</p>
+                <a href="#" class="download-btn">Download PDF ↓</a>
+                <div class="product-images">
+                    <img src="images/catalog-SE236E40.webp" alt="SE196E35 Engine">
+                   
+                </div>
+            </div>
+        </div>
+
+        <!-- Product Grid Row 3 -->
+        <div class="product-grid" style="grid-template-columns: repeat(3, 1fr); max-width: 900px; margin: 0 auto 60px;">
+            <div class="product-card">
+                <h3>SE266E36 Marine</h3>
+                <p class="model">SE266E36</p>
+                <a href="#" class="download-btn">Download PDF ↓</a>
+                <div class="product-images">
+                    <img src="images/catalog-SE236E40.webp" alt="SE266E36 Engine">
+                   
+                </div>
+            </div>
+
+            <div class="product-card">
+                <h3>SE286E40 Marine</h3>
+                <p class="model">SE286E40</p>
+                <a href="#" class="download-btn">Download PDF ↓</a>
+                <div class="product-images">
+                    <img src="images/catalog-SE236E40.webp" alt="SE306J38 Engine">
+                    
+                </div>
+            </div>
+
+            <div class="product-card">
+                <h3>SE306J38 Marine</h3>
+                <p class="model">SE306J38</p>
+                <a href="#" class="download-btn">Download PDF ↓</a>
+                <div class="product-images">
+                    <img src="images/catalog-SE236E40.webp" alt="SE306J38 Engine">
+                   
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Info Banner -->
+    <section class="info-banner">
+        <div class="icon">⚙️</div>
+        <p>With a remarkable power to weight ratio and a most compact design, the engines of this series are all-rounders on the global commercial and leisure market.</p>
+    </section>
+
+    <!-- Maritime Section -->
+    <section class="maritime-section">
+        <h2>Steyr Inboard Engines - Made for Maritime Applications</h2>
+        <div class="maritime-content">
+            <div class="maritime-text">
+                <p>STEYR marine diesel products, Steyr marine engines, are designed and manufactured purely for marine applications, ensuring a dedicated focus on the needs of marine propulsion.</p>
+                <br>
+                <p>The marine engine manufacturer's design philosophy has always been to develop compact marine engines at minimum size, minimum weight, and maximum power for the product. Redundancy, Steyr Motors, is achieved by durability, reliability, operational safety for a marine propulsion in commercial and military applications with reduced risk and better protection of material, crew, passengers and environment. Inboard engines from Steyr are the best partners and a unique power-to-weight ratio of Steyr engines, making them very attractive for commercial and pleasure applications. Yachts, tugboats, patrol boats, and other demanding vessels from pleasure to patrol, military, and SOLAS applications.</p>
+            </div>
+            <div class="maritime-image">
+                <img src="images/engine-thumb-20.jpg" alt="Steyr Maritime Engine">
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-logo">
+            <div class="logo" style="color: white; font-size: 24px;">STEYR<span style="color: #c41e3a;">MOTORS</span></div>
+            <p>3136 Shattuck St #12, Elkhart, IN 46514 | info@steyr-motors.com | 866-452-8185</p>
+        </div>
+        <div class="footer-bottom">
+            <p>Copyright © 2023 STEYR MOTORS. All rights reserved.</p>
+            <a href="#">Terms and conditions download</a> |
+            <a href="#">www.steyrmotors.com</a> |
+            <a href="#">Legal Notice</a> |
+            <a href="#">Privacy Policy</a>
+        </div>
+    </footer>
+</body>
+</html>
