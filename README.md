@@ -1,37 +1,53 @@
 # R-Marine 🌊
 
-R-Marine is a modern web-based application designed to manage marine-related data and operations through a clean and user-friendly dashboard.  
-The project focuses on structured data handling, secure access, and a scalable architecture suitable for real-world applications.
+R-Marine is a static website created to showcase a clean and modern marine-themed interface.  
+The project focuses on responsive design, simple navigation, and an attractive UI built using core web technologies.
 
 ---
 
-## 🚀 Features
-- Interactive admin dashboard
-- Secure authentication and role-based access
-- Clean and responsive UI
-- Organized and scalable code structure
-- Easy to maintain and extend
+## ✨ Features
+- Fully static website
+- Responsive layout (mobile, tablet, desktop)
+- Clean and modern UI design
+- Simple and lightweight structure
+- Easy to deploy on GitHub Pages or any static hosting
 
 ---
 
 ## 🛠 Tech Stack
-- Frontend: HTML, CSS, Bootstrap
-- Version Control: Git & GitHub
+- HTML5
+- CSS3
+- JavaScript
+- Bootstrap (optional)
 
 ---
 
 ## 📸 Screenshots
 
-### Dashboard View
-![Dashboard Screenshot](screenshots/dashboard.png)
+### Home Page
+![Home Page](r-marine2.png)
 
-### Login Page
-![Login Screenshot](screenshots/login.png)
+### Other Section
+![Section Screenshot](r-marine.png)
 
+> 📌 You can replace image names and paths as per your project.
 
 ---
 
-## ⚙️ Installation
-```bash
-git clone https://github.com/your-username/r-marine.git
-cd r-marine
+## 🚀 Live Preview
+You can deploy this project using GitHub Pages or any static hosting service.
+
+---
+
+## 📂 Project Type
+Static website (No backend, no database).
+
+---
+
+## 📌 Purpose
+This project is built for practice, learning frontend design, and demonstrating static website layouts.
+
+---
+
+## 📄 License
+This project is open for learning and educational use.
