@@ -25,10 +25,10 @@ The project focuses on responsive design, simple navigation, and an attractive U
 ## 📸 Screenshots
 
 ### Home Page
-![Home Page](r-marine2.png)
+![Home Page](r-marine.png)
 
 ### Other Section
-![Section Screenshot](r-marine.png)
+![Section Screenshot](r-marine2.png)
 
 > 📌 You can replace image names and paths as per your project.
 
